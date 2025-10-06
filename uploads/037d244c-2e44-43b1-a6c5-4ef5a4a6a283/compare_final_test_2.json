@@ -1,0 +1,21 @@
+{
+  "test_set": {
+    "description": "Test of basic operating system concepts",
+    "questions": [
+      {
+        "id": "cci-004",
+        "type": "Theory",
+        "question": "Explain how to calculate time complexity of recursive algorithms using recurrence relations. Provide an example with the merge sort algorithm and show how to solve its recurrence. Why is the Master Theorem helpful and how is it applied in interviews?",
+        "references": [
+          "To calculate the time complexity of recursive algorithms using recurrence relations you express the overall time complexity of the algorithm in terms of the time complexity of its subproblems. This typically results in a recurrence relation that can be solved to find the asymptotic behavior of the algorithm. For the merge sort algorithm the recurrence relation can be expressed as follows: T(n) = 2T(n/2) + O(n). Here is a breakdown of this recurrence relation for merge sort: T(n/2): The merge sort algorithm divides the array into two halves and recursively sorts each half. This results in two recursive calls each with a size of n/2. O(n): The merging step requires linear time to merge the two sorted halves back into a single sorted array. To solve this recurrence relation you can apply the Master Theorem which provides a way to solve recurrences of the form T(n) = aT(n/b) + f(n), where a is the number of subproblems in the recursion, b is the factor by which the subproblem size is divided at each level of recursion, and f(n) is the cost of the work done outside the recursive calls which in merge sort is O(n). For merge sort: a = 2, b = 2, f(n) = O(n). According to the Master Theorem: If f(n) = Θ(n^c) where c < log_b(a) then T(n) = Θ(n^log_b(a)). If f(n) = Θ(n^c) where c = log_b(a) then T(n) = Θ(n^c * log n). If f(n) = Θ(n^c) where c > log_b(a) then T(n) = Θ(f(n)). For merge sort c = 1 and log_b(a) = log_2(2) = 1. Since c = log_b(a), the second case of the Master Theorem applies and the time complexity of merge sort is T(n) = Θ(n log n). The Master Theorem is helpful because it offers a quick way to determine the time complexity of divide-and-conquer algorithms which frequently arise in technical interviews. Its application allows candidates to confidently solve recurrence relations without in-depth derivations during interviews, focusing instead on analyzing and reasoning about the algorithms."
+
+        ]
+      }
+
+
+      
+      
+
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "test_set": {
+    "description": "Test of basic operating system concepts",
+    "questions": [
+      {
+        "id": "cci-001",
+        "type": "Theory",
+        "question": "Can you tell me about the author?",
+        "references": [
+            "Gayle Laakmann McDowell has a strong background in soft ware development with extensive experience on both sides of the hiring table. She has worked for Microsoft, Apple, and Google as a software engineer. She spent three years at Google, where she was one of the top interviewers and served on the hiring committee. She interviewed hundreds of candidates in the U.S. and abroad, assessed thousands of candidate interview packets for the hiring committee, and reviewed many more resumes. As a candidate, she interviewed with-and received offers from twelve tech companies, including Microsoft, Google, Amazon, IBM, and Apple. Gayle founded CareerCup to enable candidates to perform at their best during these challenging interviews. CareerCup.com offers a database of thousands of interview questions from major companies and a forum for interview advice.",
+            
+            "Gayle Laakmann McDowell is the founder and CEO of CareerCup, an author, and a software engineer with extensive experience at companies like Microsoft, Apple, and Google. She spent three years at Google as one of their top interviewers and served on the hiring committee. She has written books including 'Cracking the Coding Interview' and 'Cracking the PM Interview', among others. Her passion is teaching and she continues to teach computer science concepts to help engineers prepare for interviews, particularly acquisition interviews at startups."
+        ]  
+      },
+
+
+      {
+        "id": "cci-002",
+        "type": "Theory",
+        "question": "Who's the Author of Cracking the Coding Interview 6th Edition",
+        "references": [
+          "The author of Cracking the Coding Interview 6th Edition is Gayle Laakmann McDowell.",
+          "Gayle Laakmann McDowell"
+        ]
+      },
+
+
+      {
+        "id": "cci-003",
+        "type": "Arrays and Strings",
+        "question": "How does using StringBuilder improve performance in Java string concatenation, and when should it be used instead of the '+' operator?",
+        "references": [
+              "Using `StringBuilder` improves performance in Java string concatenation by avoiding the creation of multiple new strings during the concatenation process. The traditional way of concatenating strings using the `+` operator results in a new copy of the string being created every time an operation is performed, which can lead to poor performance, especially when dealing with large strings or numerous concatenations. In contrast, `StringBuilder` creates a resizable array of characters that holds all the strings as they are concatenated, only copying them back to a string when necessary. This approach reduces the time complexity from O(n^2) for the traditional method to O(n), making it much more efficient. Use `StringBuilder` when you need to concatenate multiple strings and performance is a concern, such as in loops or when building large dynamic text.",
+              
+              "Using `StringBuilder` can significantly improve performance in Java string concatenation compared to using the `+` operator. The `+` operator creates a new string each time it is used for concatenation, resulting in a lot of overhead because strings are immutable objects in Java. `StringBuilder` is a mutable class that provides an efficient way to build strings incrementally by modifying the same object in-place. This reduces overhead and makes concatenation faster and more memory-efficient. Prefer `StringBuilder` when concatenating strings inside loops or handling large-scale string operations.",
+              
+              "Using `StringBuilder` improves performance in Java string concatenation by reducing the overhead associated with repeatedly creating new string objects. When you use the `+` operator for concatenation in a loop, each operation creates a new string object, copying all characters from the existing string and the new content, which leads to O(n²) time complexity. In contrast, `StringBuilder` uses a resizable array to accumulate strings, minimizing object creation. Its append operations run in amortized O(1), yielding an overall O(n) for n appends. This makes `StringBuilder` the preferred choice for repeated concatenations and performance-sensitive code.",
+              
+              "Using StringBuilder improves performance in Java string concatenation because: 1. When using the '+' operator for concatenation in a loop, each concatenation creates a new copy of the string and copies characters character by character. This results in O(x + 2x + 3x + ... + nx) time complexity, which reduces to O(xn²). 2. StringBuilder creates a resizable array of all strings and only copies them back to a string when necessary, avoiding the repeated copying that occurs with the '+' operator. 3. StringBuilder can be initialized to its necessary capacity up-front, which prevents it from needing to double its capacity behind the scenes every time it hits capacity. The document suggests using StringBuilder instead of the '+' operator when concatenating strings in a loop, as shown in the example where it's used to join words from an array. The performance improvement comes from avoiding the O(n²) time complexity of repeated string copying with the '+' operator."
+        ]
+      },
+
+
+      {
+        "id": "cci-004",
+        "type": "Theory",
+        "question": "Explain how to calculate time complexity of recursive algorithms using recurrence relations. Provide an example with the merge sort algorithm and show how to solve its recurrence. Why is the Master Theorem helpful, and how is it applied in interviews?",
+        "references": [
+          "The time complexity of recursive algorithms is often evaluated using recurrence relations. A recurrence captures how a problem of size `n` reduces into smaller subproblems. For instance, in the case of merge sort, the array is divided into two halves recursively, and merging the results takes linear time. This gives the recurrence relation: T(n) = 2T(n/2) + O(n). To solve this, we apply the Master Theorem, which provides a shortcut to solve divide-and-conquer recurrences of the form T(n) = aT(n/b) + f(n). In merge sort, a = 2, b = 2, and f(n) = n. Since f(n) matches Θ(n^log_b(a)), we fall under Case 2, and the time complexity resolves to Θ(n log n). The Master Theorem is helpful in interviews because it allows candidates to quickly identify the growth rate of recursive algorithms without full derivation. It shows an understanding of problem decomposition and asymptotic analysis, which are essential in algorithm optimization during technical interviews.",
+          
+          "Recursive algorithms are commonly analyzed using recurrence relations, which express the total time T(n) required in terms of time spent on smaller subproblems. Take merge sort as an example: the array is split into two halves recursively, which contributes 2T(n/2), and then a merge step occurs that takes linear time, O(n). This forms the recurrence: T(n) = 2T(n/2) + O(n). The Master Theorem provides a systematic method for solving such recurrences. Its general form is T(n) = aT(n/b) + f(n), and the result depends on how f(n) compares to n^log_b(a). For merge sort, we identify a=2, b=2, and f(n)=n. Since f(n) and n^log_b(a) are both Θ(n), we apply Case 2 of the Master Theorem and conclude T(n) = Θ(n log n). In interviews, this type of analysis is essential not only for demonstrating mathematical rigor but also for comparing alternatives, such as between recursive and iterative designs. Understanding the Master Theorem equips a candidate to confidently handle recurrence-based complexity questions and differentiate between algorithms like quicksort and merge sort based on their recurrence characteristics.",
+          
+          "When you're faced with a recursive algorithm in an interview, the go-to method for analyzing time complexity is to write a recurrence relation. This relation shows how the total runtime depends on smaller versions of the same problem. For merge sort, the array is broken into halves, and each half is recursively sorted. That gives you two subproblems of size n/2, and then a merge step that takes O(n) time. Altogether, the recurrence is: T(n) = 2T(n/2) + O(n). To solve this, we use the Master Theorem, which helps determine the time complexity without having to expand the recurrence fully. In merge sort, a = 2, b = 2, and f(n) = n. Since n = Θ(n^log_b(a)), this fits Case 2 of the Master Theorem. So the complexity is T(n) = Θ(n log n). Interviewers love when candidates use the Master Theorem because it shows a structured approach to reasoning about recursion. It saves time and helps you clearly communicate algorithm behavior, especially when comparing different approaches like recursive vs. iterative or brute-force vs. optimized divide-and-conquer strategies.",
+          
+          "The time complexity of a recursive algorithm is typically expressed through a recurrence relation that mirrors the recursive call structure. For example, in merge sort, each problem of size n is broken into two subproblems of size n/2, and the merge operation takes linear time. Thus, the recurrence relation becomes: T(n) = 2T(n/2) + Θ(n). To solve this recurrence, we use the Master Theorem, which evaluates functions of the form T(n) = aT(n/b) + f(n). Here, a = 2, b = 2, so log_b(a) = 1, and f(n) = n. Since f(n) = Θ(n^log_b(a)), we are in Case 2, yielding a solution of T(n) = Θ(n log n). The Master Theorem abstracts away the need to perform recursive tree expansions, making it ideal for time-sensitive environments like coding interviews. It enables quick classification of algorithm efficiency, which helps compare and justify the trade-offs in different recursive strategies.",
+          
+          "Analyzing recursive algorithms involves expressing their runtime using recurrence relations. This technique models how a function breaks down input and combines results. For example, in merge sort, each recursive call divides the input into two halves and then merges them — leading to T(n) = 2T(n/2) + O(n). The Master Theorem is a tool designed to solve such relations without needing recursive expansion. For merge sort, a=2, b=2, and f(n)=n, so since f(n) matches n^log_b(a), we conclude that T(n) = Θ(n log n). In interviews, using the Master Theorem allows you to quickly and accurately analyze the performance of recursive algorithms. It not only helps justify the chosen approach but also demonstrates familiarity with algorithm design principles. For instance, when comparing brute-force recursion to optimized divide-and-conquer, this analysis becomes key to defending your choices."
+        ]
+      },
+
+
+      {
+        "id": "cci-005",
+        "type": "Coding",
+        "question": "Write a function to remove duplicates from a sorted array in-place in Java. What is the time and space complexity? How would your approach change if the array was not sorted?",
+        "references": [
+          "In a sorted array, duplicates are always adjacent. To remove them in-place, we use the two-pointer technique. Initialize a write pointer `writeIndex` at 1. Iterate from index 1 to the end. At each step, compare the current element with the previous unique element (`nums[i] != nums[writeIndex - 1]`). If they differ, assign `nums[i]` to `nums[writeIndex]` and increment `writeIndex`. This overwrites duplicates and keeps the unique elements at the beginning of the array. The time complexity is O(n) and space complexity is O(1) since it uses constant space. If the array were not sorted, we would need a HashSet to track seen elements. Iterate through the array, and for each element, check if it's in the set. If not, add it to the set and move it to the front of the array. This approach uses O(n) time and O(n) space. In interviews, it's important to ask whether ordering matters and whether additional space is allowed.",
+
+          "Removing duplicates from a sorted array in-place requires identifying unique elements and placing them at the beginning of the array. The sorted order ensures duplicates are grouped together. We can use a two-pointer approach, where one pointer (`i`) scans the array and the other pointer (`j`) keeps track of the next available position for a unique element. If `arr[i]` differs from the last unique value at `arr[j - 1]`, we assign `arr[i]` to `arr[j]` and increment `j`. After the loop, the subarray from index 0 to `j - 1` contains all unique elements. This runs in O(n) time with O(1) space. For an unsorted array, this method won't work because duplicates aren't adjacent. In that case, we typically use a Set (like HashSet) to check for uniqueness. We iterate through the array, collect unique items in-place using a pointer, and return the shortened array. This increases space complexity to O(n) but still runs in linear time. The sorted assumption greatly simplifies the problem, making in-place solutions possible without extra memory.",
+
+          "For a sorted array, we can eliminate duplicates in-place by scanning once and writing unique values ahead. Use a pointer to track where the next unique element should go. For each element, if it's different from the last placed unique value, we store it at the write position and increment. Time complexity is O(n) and space complexity is O(1). If the array isn't sorted, duplicates can appear anywhere, so we use a HashSet. While iterating, skip elements already in the set. Add unseen values to both the set and the output portion of the array. This version takes O(n) time but needs O(n) space. Sorting first would enable the same in-place strategy, but that adds O(n log n) preprocessing.",
+
+          "In interviews, this is a classic two-pointer problem. For sorted arrays, the logic is simple because duplicates appear consecutively. Start with `writeIndex = 1`. Iterate over the array from the second element onward. If the current number differs from the one at `writeIndex - 1`, assign it to `nums[writeIndex]` and increment the pointer. This leaves the first `writeIndex` elements as the unique set. The time complexity is O(n), space is O(1). For unsorted arrays, adjacent duplicates aren't guaranteed. You'll need to track what you've seen, typically with a Set. This approach increases memory use but allows us to preserve uniqueness regardless of order. If asked in an interview, clarify constraints first—especially whether sorting the array is allowed or if you must maintain original order.",
+
+          "In Java, to remove duplicates from a sorted array in-place, create a method that uses two indices: one for reading (`i`) and one for writing (`j`). Initially, `j = 1`. Iterate from index 1 to end of the array. If `arr[i] != arr[j - 1]`, assign `arr[i]` to `arr[j]` and increment `j`. Finally, return `j`, which indicates the new length. This works in O(n) time and uses O(1) space. For unsorted arrays, duplicates aren't adjacent, so a HashSet is used to record seen elements. For each number, check the set before adding it to the front of the array. While this is more flexible, it consumes O(n) space. The sorted property of the array is crucial to the in-place strategy and should be verified with the interviewer before coding."
+        ]
+      },
+
+
+      {
+        "id": "cci-006",
+        "type": "Coding",
+        "question": "Implement a queue using two stacks. Describe the enqueue and dequeue operations. What is the amortized time complexity of each operation?",
+        "references": [
+          "To implement a queue using two stacks, we use two stacks: `inStack` for enqueue operations and `outStack` for dequeue operations. Enqueue: Push the element onto `inStack`. Dequeue: If `outStack` is empty, pop all elements from `inStack` and push them onto `outStack`. Then pop from `outStack`. If `outStack` is not empty, just pop from it. The intuition is that `inStack` holds newly enqueued items, and `outStack` holds items in the correct dequeue order. Amortized Time Complexity: Enqueue: O(1), Dequeue: O(1) amortized. Although moving elements from `inStack` to `outStack` takes O(n), each element is moved at most once. So across `n` operations, the average time per operation is O(1). This strategy efficiently simulates queue behavior using stacks and is frequently used in interview questions to test stack-queue transformations and amortized cost analysis.",
+          
+          "You can simulate a FIFO queue using two LIFO stacks called `stackNewest` and `stackOldest`. Enqueue operation (push): Add the element to `stackNewest`. Dequeue operation (pop): If `stackOldest` is empty, move all elements from `stackNewest` to `stackOldest`. Then pop from `stackOldest`. By doing this, we reverse the order of elements only when needed, ensuring the oldest item comes out first. Time Complexity: Enqueue is always O(1). Dequeue is O(n) in the worst case but O(1) amortized because each element moves between stacks only once. This method is often implemented in Java using two `Stack<Integer>` objects. It's an elegant approach and demonstrates both stack manipulation and efficiency under repeated operations.",
+          
+          "A queue can be implemented using two stacks to reverse the LIFO nature of stacks into the FIFO behavior of queues. Maintain two stacks: `inputStack` and `outputStack`. Enqueue (add): Simply push the element onto `inputStack`. Dequeue (remove): If `outputStack` is empty, transfer all elements from `inputStack` to `outputStack` by popping from `inputStack` and pushing onto `outputStack`. Then pop the top of `outputStack`. If `outputStack` is not empty, pop directly. This transformation ensures elements are dequeued in the same order they were enqueued. In terms of performance: Enqueue is always O(1). Dequeue is amortized O(1). Although the transfer step takes O(n), each element moves between stacks only once across all operations, giving an average time of O(1) per operation.",
+          
+          "Suppose you're asked in an interview: “Can you implement a queue using only two stacks?” The key is to mimic FIFO behavior using two LIFO structures. Here's the approach: Use `stack1` for enqueuing. For dequeuing, if `stack2` is empty, pour all elements from `stack1` into `stack2`. This reverses their order. Then pop from `stack2`. The enqueue operation is simple — just `stack1.push(x)`. The dequeue operation is lazy — it only reverses when `stack2` is empty. Time Complexity: Enqueue is always O(1). Dequeue is O(1) amortized, but O(n) in the worst case when transfer is needed. This is a good opportunity to explain amortized analysis: the transfer only happens when `stack2` is empty, and each element is moved once. Thus, over many operations, the cost balances out to O(1) per operation.",
+          
+          "Use two stacks: `in` for enqueue, `out` for dequeue. Enqueue: Push into `in`. Dequeue: If `out` is empty, move all elements from `in` to `out`, then pop from `out`. Each element is pushed and popped at most twice, making both operations O(1) amortized. This is a common interview problem to assess your grasp of data structures and amortized time complexity."
+        ]
+      },
+
+
+      {
+        "id": "cci-007",
+        "type": "Theory",
+        "question": "What are the key differences between a binary search tree (BST) and a heap? Explain use-cases for both and discuss their time complexities for insertion, deletion, and access operations.",
+        "references": [
+          "A Binary Search Tree (BST) is a binary tree where each node satisfies the ordering property: the left child contains values less than the parent, and the right child contains values greater. This property enables in-order traversal to retrieve elements in sorted order. A heap, by contrast, is a complete binary tree used primarily for priority queue operations. In a min-heap, each parent is less than or equal to its children (max-heap is the reverse). Heaps do not guarantee global ordering — only the minimum (or maximum) is accessible at the root. Time Complexity Comparison: BST: Average case — O(log n) for insertion, deletion, and lookup. In the worst-case (unbalanced), these operations degrade to O(n). Heap: O(log n) for insertion and deletion. Lookup for arbitrary elements is O(n), but accessing the min/max is O(1). Use Cases: BSTs are used when fast lookups, sorted traversal, or range queries are needed. Heaps are used in scheduling (e.g., priority queues), graph algorithms like Dijkstra's, and stream median tracking. In interviews, be sure to mention that a self-balancing BST (like AVL or Red-Black Tree) maintains O(log n) in all cases.",
+
+          "A Binary Search Tree allows for dynamic ordered data access. It enables efficient searching, insertion, and deletion — provided it's balanced. A heap, however, is optimized for fast access to the largest or smallest item. BST: Maintains a strict order among all elements. You can find any element efficiently using binary search principles. Traversals can yield sorted order. Heap: Only maintains order between parent and children. It's great for “give me the highest priority item,” but poor for general lookups. Use-Cases: Use BSTs for range queries, ordered maps, and databases. Use heaps in real-time scheduling, heapsort, or for efficiently retrieving the top-k elements. Time complexities: BST: O(log n) average, O(n) worst (unbalanced). Heap: O(log n) insert/delete, O(1) access to top. Balanced BSTs (e.g., AVL trees) solve the worst-case degradation issue.",
+
+          "Think of a BST as a searchable structure and a heap as a prioritizer. In a BST, left and right children are smaller/larger. It supports ordered operations and sorted traversal. A heap, usually stored as an array, ensures the parent is greater (or smaller) than children — but not much else. Performance: BST: Insert/Delete/Lookup = O(log n) avg, O(n) worst. Heap: Insert/Delete = O(log n), Top element access = O(1), arbitrary lookup = O(n). BST excels at search and sorted iteration. Heap excels at repeated min/max access. Use BSTs in symbol tables and range searches. Use heaps in tasks like job scheduling, bandwidth shaping, or implementing a priority queue.",
+
+          "In an interview, clarify that both BSTs and heaps are binary trees, but they serve very different goals. A BST ensures global ordering: left < root < right. A heap only guarantees parent-child ordering: min-heap ⇒ parent ≤ children. That means: In a BST, you can find/search any element efficiently (O(log n) average). In a heap, you can only efficiently access the root (min/max). Searching for arbitrary elements is slow (O(n)). Use BST when: You care about sorted data, You need to do range queries. Use Heap when: You only need repeated access to the top priority, You're implementing something like a priority queue. If the interviewer probes further, mention self-balancing BSTs like AVL/Red-Black for consistent O(log n) performance.",
+
+          "Feature | BST | Heap\n---|---|---\nStructure | Binary Tree (ordered) | Complete Binary Tree\nOrder Guarantee | Global (in-order traversal) | Partial (only parent-child)\nAccess (any value) | O(log n) avg, O(n) worst | O(n)\nAccess (min/max) | O(log n) | O(1)\nInsert/Delete | O(log n) avg | O(log n)\nUse-Case | Sorted data, range search | Priority queue"
+        ]
+      },
+
+
+      {
+        "id": "cci-008",
+        "type": "Theory",
+        "question": "How does bubble sort work?",
+        "references": [
+         "It works by repeatedly stepping through the list, comparing adjacent elements, and swapping them if they're in the wrong order.Here's how it works step by step:Compare adjacent pairs: Start at the beginning of the list and compare the first two elements Swap if needed: If the first element is larger than the second (assuming ascending order), swap them Move to the next pair: Continue comparing and swapping adjacent pairs throughout the entire list Repeat passes: After one complete pass, the largest element will have bubbled up to the end Continue until sorted: Repeat this process until no more swaps are needed"
+        ]
+      },
+
+
+      {
+        "id": "cci-009",
+        "type": "Theory",
+        "question": "How does Python's malloc() function work?",
+        "references": [
+          "Python doesn't actually have a malloc function - that's a C/C++ function for manual memory management. Python handles memory allocation automatically",
+          "Python doesn't expose a direct malloc() function like C does—it's a higher-level language with its own memory management layer, primarily through the CPython interpreter's private heap and garbage collector. But if we're cracking the coding interview for a deep dive into how Python allocates memory (think of it as optimizing your system design for scalable data structures), let's break it down step by step, drawing parallels to the algorithmic efficiency and space-time trade-offs you'd analyze in a whiteboard session."
+        ]
+      }
+      
+
+    ]
+  }
+}

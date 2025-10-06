@@ -1,0 +1,176 @@
+Chroma DB: CHROMA_DB
+Chroma DB Collection: llm_test
+Data Folder: test_docs
+Model Names: ['mistral:latest', 'llama3.2:latest', 'gpt-4o', 'deepseek-chat']
+
+MODEL: mistral:latest
+
+Question: Explain how to calculate time complexity of recursive algorithms using recurrence relations. Provide an example with the merge sort algorithm and show how to solve its recurrence. Why is the Master Theorem helpful and how is it applied in interviews?
+Answer:  Calculating the time complexity of a recursive algorithm often involves using recurrence relations, which are mathematical equations that describe the running time of an algorithm recursively. The Master Theorem is a useful tool for solving such recurrences efficiently and provides insight into the asymptotic behavior of certain types of recursive algorithms.
+
+The Merge Sort algorithm is a good example to illustrate this concept. Here's how the time complexity of merge sort can be analyzed using recurrence relations:
+
+1. The base case for merge sort is when the input size `n` is 1, in which case the operation takes constant time (O(1)).
+2. In each recursive call, the original input array `[a...z]` is divided into two equal halves `[a...m]` and `[m+1...z]`. The merge step merges these halves in linear time (O(n)), but there are log base 2 of the input size operations since the array gets divided repeatedly.
+3. Since both subproblems are roughly half the size of the original problem, we can write a recurrence relation for the time complexity T(n) as follows:
+   - T(n) = 2T(n/2) + O(n)
+
+Now, let's apply the Master Theorem to solve this recurrence. The Master Theorem states that if a recursive algorithm satisfies the following conditions:
+
+1. `a > 1` (which is the case for merge sort, since we divide the array into halves)
+2. `T(n) = aT(n/b) + f(n)`, where `f(n)` is the cost of the operation that doesn't depend on the recursion depth (in this case, O(n))
+3. If `lim n→∞ f(bn)/[f(n)] < c`, then the time complexity is given by:
+   - T(n) = θ(n log base b n), where b = a in this case.
+4. If `lim n→∞ f(bn)/[f(n)] = c`, then the time complexity is given by:
+   - T(n) = θ(n^log base b a)
+5. If `lim n→∞ f(bn)/[f(n)] > c`, then the time complexity is given by:
+   - T(n) = θ(n^log base b (a log base b n))
+
+In this case, for merge sort, we have `a = 2` and `b = 2`. The cost function `f(n)` is O(n), so we want to find the limit of `f(2n)/[f(n)]` as n approaches infinity. Since `f(2n) = 2*O(n) = O(n)`, and `f(n) = O(n)`, the Master Theorem tells us that T(n) is θ(n log base 2 n), or O(n log n).
+
+The Master Theorem is helpful in analyzing the time complexity of recursive algorithms because it provides a systematic way to find the asymptotic behavior of these algorithms and understand their efficiency. In interviews, knowing how to apply the Master Theorem can help you quickly solve recurrence relations and demonstrate your understanding of algorithmic analysis.
+BLEU:	0.4912509378628351
+Rouge1:	0.5931972789115646
+Rouge2:	0.25102319236016374
+RougeL:	0.29931972789115646
+Question: 1
+{'retrieval_hits': 57, 'retrieval_misses': 38, 'retrieval_coverage': 0.6, 'retrieval_accuracy': 60.0, 'generation_score': 0.5288478104996237, 'generation_coverage': 0.5263157894736842, 'generation_hits': 50, 'generation_misses': 45, 'generation_accuracy': 52.88, 'overall_accuracy': 55.73, 'status': 'FAIR'}
+
+
+
+
+MODEL: llama3.2:latest
+
+Question: Explain how to calculate time complexity of recursive algorithms using recurrence relations. Provide an example with the merge sort algorithm and show how to solve its recurrence. Why is the Master Theorem helpful and how is it applied in interviews?
+Answer: Calculating Time Complexity of Recursive Algorithms Using Recurrence Relations
+=====================================================================
+
+To calculate the time complexity of a recursive algorithm, we use recurrence relations to analyze the number of operations performed by each recursive call.
+
+**Step 1: Identify the Base Case**
+
+The base case is the smallest subproblem that can be solved directly without further recursion. It's essential to identify the base case as it will help us define the recurrence relation.
+
+**Step 2: Define the Recurrence Relation**
+
+Let `T(n)` represent the time complexity of the original problem. We'll use a recurrence relation to express `T(n)` in terms of smaller subproblems.
+
+For example, consider the merge sort algorithm, which recursively divides the array into two halves and merges them back together. Let's denote:
+
+* `T(n)`: Time complexity of sorting an array of size `n`
+* `f(n)`: Time complexity of merging two sorted arrays
+
+The recurrence relation for merge sort can be written as:
+
+`T(n) = 2T(n/2) + f(n)`
+
+Here, we're saying that the time complexity of sorting an array of size `n` is twice the sum of the time complexities of sorting each half of the array (`T(n/2)`), plus the time complexity of merging the two sorted halves (`f(n)`).
+
+**Step 3: Solve the Recurrence Relation**
+
+To solve the recurrence relation, we need to find a closed-form expression for `T(n)`. This can be done using various techniques, such as:
+
+* Iterative solutions
+* Master Theorem (more on this later)
+
+For simplicity, let's assume we'll use the Master Theorem.
+
+**Example: Merge Sort Algorithm**
+
+Suppose we have an array of size `n`, and we want to sort it using merge sort. We can define a recurrence relation as follows:
+
+`T(n) = 2T(n/2) + f(n)`
+
+where `f(n)` is the time complexity of merging two sorted arrays.
+
+We can solve this recurrence relation using the Master Theorem, which provides a way to analyze recursive algorithms with overlapping subproblems. The Master Theorem states that for an algorithm with recurrence relation:
+
+`T(n) = aT(n/b) + f(n)`
+
+where `a` is the number of times the problem is divided in each step, and `b` is the reduction factor (i.e., the size of the problem after each step), we can apply the following rules to determine the time complexity:
+
+| Rule | Condition | Time Complexity |
+| --- | --- | --- |
+| O(1) | a=1, b=1 | O(1) |
+| O(log n) | a= log^2 n, b=1 | O(n log n) |
+| O(n log n) | a=log n, b=1 | O(n log n) |
+| O(n^d) | 0 < d < 1, b=1 | O(n^d) |
+
+Let's apply these rules to our merge sort algorithm.
+
+**Applying the Master Theorem**
+
+In our case, we have `a = 2` and `b = 1`. Therefore, we can conclude that:
+
+* `T(n)` is not of the form O(1), since `a > 1`.
+* `T(n)` is not of the form O(log n) or O(n^d) with `0 < d < 1`, since `a` and `b` do not satisfy these conditions.
+* By inspection, we can see that `T(n)` grows like `O(n log n)`, since each step reduces the problem size by half and merges two sorted arrays.
+
+Therefore, the time complexity of merge sort is O(n log n).
+
+**Why is the Master Theorem helpful?**
+
+The Master Theorem provides a powerful tool for analyzing recursive algorithms with overlapping subproblems. It helps us determine the time complexity of such algorithms in a straightforward way, without having to manually solve the recurrence relation.
+
+In interviews, the Master Theorem is often used as a quick reference guide to analyze common recurrence relations and predict the expected running time of an algorithm. By applying these rules, interviewers can quickly assess the time complexity of a given problem and determine whether it's O(1), O(log n), O(n log n), or something else.
+
+In conclusion, calculating time complexity using recurrence relations involves identifying the base case, defining the recurrence relation, solving the recurrence relation, and applying the Master Theorem (or other techniques) to analyze the algorithm. By mastering these skills, you can write more efficient algorithms and better understand the trade-offs involved in solving complex problems.
+BLEU:	0.3524130399509493
+Rouge1:	0.5073068893528184
+Rouge2:	0.23430962343096234
+RougeL:	0.2713987473903966
+Question: 1
+{'retrieval_hits': 57, 'retrieval_misses': 38, 'retrieval_coverage': 0.6, 'retrieval_accuracy': 60.0, 'generation_score': 0.44839858678132016, 'generation_coverage': 0.6, 'generation_hits': 57, 'generation_misses': 38, 'generation_accuracy': 44.84, 'overall_accuracy': 50.9, 'status': 'FAIR'}
+
+
+
+
+MODEL: gpt-4o
+
+Question: Explain how to calculate time complexity of recursive algorithms using recurrence relations. Provide an example with the merge sort algorithm and show how to solve its recurrence. Why is the Master Theorem helpful and how is it applied in interviews?
+Answer: The document provided does not contain information on using recurrence relations to calculate the time complexity of recursive algorithms. I cannot find any information regarding this specific method in the document.
+
+However, based on the context, I can provide some general insights from the document:
+
+1. **Merge Sort Time Complexity**: The document mentions that the runtime of Merge Sort is O(n log n) for both average and worst cases. It involves dividing the array, sorting the halves, and then merging them.
+
+2. **Space Complexity of Merge Sort**: The space complexity is O(n) due to the auxiliary space used during the merging process.
+
+3. **General Recursion Insight**: The document discusses recursion in general, indicating that problems built off of subproblems may be good candidates for recursive solutions.
+
+4. **Exponential Growth in Recursion**: There's an explanation about the exponential growth of recursive calls, such as 2^N in certain binary tree structures.
+
+5. **Applying Master Theorem in Interviews**: While the document does not specifically mention the Master Theorem, it suggests understanding runtime complexities and recursive patterns as useful strategies in interviews.
+
+The document hints at the importance of breaking down problems and understanding subproblem solutions, albeit not through explicit use of recurrence relations or the Master Theorem. If you need more details or examples about the Master Theorem or its application in interviews, I suggest consulting external resources focused on algorithm analysis.
+BLEU:	0.21585301172112345
+Rouge1:	0.39636363636363636
+Rouge2:	0.13503649635036497
+RougeL:	0.20727272727272728
+Question: 1
+{'retrieval_hits': 57, 'retrieval_misses': 38, 'retrieval_coverage': 0.6, 'retrieval_accuracy': 60.0, 'generation_score': 0.2984145441380737, 'generation_coverage': 0.35789473684210527, 'generation_hits': 34, 'generation_misses': 61, 'generation_accuracy': 29.84, 'overall_accuracy': 41.9, 'status': 'FAIR'}
+
+
+
+
+MODEL: deepseek-chat
+
+Question: Explain how to calculate time complexity of recursive algorithms using recurrence relations. Provide an example with the merge sort algorithm and show how to solve its recurrence. Why is the Master Theorem helpful and how is it applied in interviews?
+Answer: Based on the document, I cannot find any information regarding recurrence relations or the Master Theorem. The document does discuss time complexity analysis for recursive algorithms, but it uses different approaches.
+
+For merge sort, the document states: "Merge sort divides the array in half, sorts each of those halves, and then merges them back together" and gives the runtime as "O(n log(n)) average and worst case." However, it does not show how to derive this using recurrence relations.
+
+The document does mention that "when you have a recursive function that makes multiple calls, the runtime will often (but not always) look like O(branches^depth), where branches is the number of times each recursive call branches" and provides examples of analyzing recursive functions by drawing the recursive call tree and counting nodes.
+
+For space complexity, the document notes that merge sort has "O(n) due to the auxiliary space used to merge parts of the array."
+
+The Master Theorem is not mentioned anywhere in the provided document.
+BLEU:	0.14007227319492116
+Rouge1:	0.3463917525773195
+Rouge2:	0.11180124223602483
+RougeL:	0.21855670103092784
+Question: 1
+{'retrieval_hits': 57, 'retrieval_misses': 38, 'retrieval_coverage': 0.6, 'retrieval_accuracy': 60.0, 'generation_score': 0.24553260973907748, 'generation_coverage': 0.35789473684210527, 'generation_hits': 34, 'generation_misses': 61, 'generation_accuracy': 24.55, 'overall_accuracy': 38.73, 'status': 'POOR'}
+
+
+

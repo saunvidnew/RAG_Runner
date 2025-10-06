@@ -1,0 +1,6 @@
+.env
+_accuracy.log
+_chat_23.log
+_chunking.log
+data_uploads/
+CHROMA_DB/
